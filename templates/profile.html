@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}회원 정보 - 모던 스타일 샵{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <div style="text-align: center; margin-bottom: 2rem;">
+    <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--bg); margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--muted);">👤</div>
+    <h1 style="font-size: 1.8rem; margin: 0;">{{ profile_user["name"] }}</h1>
+  </div>
+
+  <dl class="details">
+    <div><dt>회원번호</dt><dd>{{ profile_user["id"] }}</dd></div>
+    <div><dt>이메일</dt><dd>{{ profile_user["email"] }}</dd></div>
+    <div><dt>배송지</dt><dd>{{ profile_user["address"] }}</dd></div>
+    <div><dt>포인트</dt><dd style="color: var(--accent); font-weight: 700;">{{ "{:,}".format(profile_user["store_credit"]) }} P</dd></div>
+  </dl>
+</section>
+
+<section class="panel narrow" style="margin-top: 2rem;">
+  <h2 style="font-size: 1.4rem; margin-bottom: 1.5rem;">나의 쇼핑</h2>
+  {% if orders %}
+    <ul class="list" style="list-style: none; padding: 0; margin: 0;">
+      {% for order in orders %}
+      <li style="padding: 1.5rem 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <strong style="display: block; font-size: 0.95rem; color: var(--muted); margin-bottom: 0.3rem;">{{ order["id"] }}</strong>
+          <span style="font-size: 1.1rem; font-weight: 600;">{{ "{:,}".format(order["total"]) }}원</span>
+        </div>
+        <span style="background: rgba(49, 130, 246, 0.1); padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.9rem; font-weight: 700; color: var(--accent);">{{ order["status"] }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div style="text-align: center; padding: 4rem 0; background: var(--bg); border-radius: 16px;">
+      <p class="muted" style="margin: 0; font-size: 1.1rem;">주문 내역이 없습니다.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

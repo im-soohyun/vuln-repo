@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="checkout-public-key" content="pk_live_51NATURALDEMO8sF9x2Qp7bK4mH1rZ0">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}모던 스타일 샵{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+  </script>
+  <script defer src="{{ url_for('static', filename='utils.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('catalog.index') }}">모던 스타일</a>
+    <nav>
+      <a href="{{ url_for('catalog.cart') }}">장바구니</a>
+      <a href="{{ url_for('catalog.returns') }}">반품</a>
+      <a href="{{ url_for('support.support') }}">고객센터</a>
+      <a href="{{ url_for('catalog.seller_tools') }}">셀러도구</a>
+      <span style="color: var(--line);">|</span>
+      {% if current_user %}
+        <a href="{{ url_for('account.profile', user_id=current_user['id']) }}">내 정보</a>
+        <a href="{{ url_for('account.settings') }}">설정</a>
+        <a href="{{ url_for('account.logout') }}">로그아웃</a>
+      {% else %}
+        <a href="{{ url_for('account.login') }}">로그인</a>
+        <a class="button-link" style="padding: 0.5rem 1rem; font-size: 0.9rem; border-radius: 8px;" href="{{ url_for('account.register') }}">회원가입</a>
+      {% endif %}
+      <button onclick="toggleTheme()" class="theme-toggle" aria-label="테마 변경">🌓</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

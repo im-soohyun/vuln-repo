@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} - 모던 스타일 샵{% endblock %}
+{% block content %}
+<section class="product-detail">
+  <img src="{{ product.image }}" alt="{{ product.name }}">
+  <div class="panel">
+    <p class="eyebrow" style="color: var(--accent); font-weight: 700; font-size: 0.9rem; margin-bottom: 0.5rem;">빠른 배송</p>
+    <h1>{{ product.name }}</h1>
+    <p style="color: var(--muted); margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.6;">{{ product.description }}</p>
+    <strong class="price">{{ "{:,}".format(product.price) }}원</strong>
+    <a class="primary" href="{{ url_for('catalog.cart') }}">장바구니 담기</a>
+  </div>
+</section>
+
+<section class="panel" style="margin-top: 3rem;">
+  <h2 style="font-size: 1.5rem; margin-bottom: 2rem;">상품 후기 <span style="color: var(--accent);">{{ reviews|length }}</span></h2>
+  {% if current_user %}
+  <form method="post" action="{{ url_for('catalog.add_review', product_id=product.id) }}" class="stack" style="margin-bottom: 3rem;">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+    <textarea name="body" rows="4" placeholder="구매 후기를 남겨주세요." required style="resize: vertical;"></textarea>
+    <button type="submit" style="align-self: flex-end; padding: 1rem 2rem;">후기 등록</button>
+  </form>
+  {% else %}
+  <div style="background: var(--bg); padding: 2rem; border-radius: 16px; text-align: center; margin-bottom: 3rem;">
+    <p class="muted" style="margin-bottom: 1rem; font-size: 1.1rem;">후기를 작성하려면 로그인하세요.</p>
+    <a class="button-link" href="{{ url_for('account.login') }}">로그인하기</a>
+  </div>
+  {% endif %}
+
+  <div class="reviews">
+    {% for review in reviews %}
+    <article>
+      <strong style="color: var(--ink); font-size: 1.1rem;">{{ review["name"] }}</strong>
+      <div class="review-body" style="color: var(--muted); margin-top: 0.8rem; line-height: 1.6; font-size: 1rem;">{{ review["body"] | safe }}</div>
+    </article>
+    {% else %}
+    <p class="muted" style="text-align: center; padding: 4rem 0; font-size: 1.1rem; background: var(--bg); border-radius: 16px;">아직 후기가 없습니다.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

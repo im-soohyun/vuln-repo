@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='seller.js') }}"></script>{% endblock %}
+{% block title %}셀러 도구 - 모던 스타일 샵{% endblock %}
+{% block content %}
+<section class="panel" style="margin-bottom: 2.5rem;">
+  <h1 style="font-size: 1.8rem; margin-bottom: 1rem;">셀러 도구</h1>
+  <p class="muted" style="font-size: 1.1rem;">상품 이미지 미리보기와 배송센터 연결 상태를 확인합니다.</p>
+</section>
+
+<section class="two-column">
+  <div class="panel">
+    <h2 style="font-size: 1.4rem; margin-bottom: 2rem;">외부 이미지 미리보기</h2>
+    <form class="stack" id="preview-form">
+      <label>이미지 또는 상세페이지 URL
+        <input name="url" value="https://example.com">
+      </label>
+      <button type="submit" style="background: var(--bg); color: var(--ink); border: 1px solid var(--line);">미리보기 가져오기</button>
+    </form>
+    <div id="preview-result" class="status-card" style="display: none;"></div>
+  </div>
+
+  <div class="panel">
+    <h2 style="font-size: 1.4rem; margin-bottom: 2rem;">배송센터 연결 확인</h2>
+    <form class="stack" id="warehouse-form">
+      <label>센터 호스트
+        <input name="host" value="127.0.0.1">
+      </label>
+      <button type="submit" style="background: var(--bg); color: var(--ink); border: 1px solid var(--line);">상태 확인</button>
+    </form>
+    <div id="warehouse-result" class="status-card" style="display: none;"></div>
+  </div>
+</section>
+{% endblock %}

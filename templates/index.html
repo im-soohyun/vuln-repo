@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}모던 스타일 샵{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">주말 특가</p>
+    <h1>생활을 조금 더 편하게 만드는 상품들</h1>
+    <p>러닝화부터 데스크 조명까지, 테스트 쇼핑몰에서 자연스러운 구매 흐름을 경험해보세요.</p>
+    <a class="primary" href="{{ url_for('catalog.cart') }}">바로 구매하기</a>
+  </div>
+</section>
+
+<section class="grid">
+  {% for product in products %}
+  <a href="{{ url_for('catalog.product', product_id=product.id) }}" style="text-decoration: none;">
+    <article class="card">
+      <img src="{{ product.image }}" alt="{{ product.name }}">
+      <div class="card-body">
+        <h2>{{ product.name }}</h2>
+        <p>{{ product.description }}</p>
+        <strong>{{ "{:,}".format(product.price) }}원</strong>
+      </div>
+    </article>
+  </a>
+  {% endfor %}
+</section>
+
+<aside class="notice">
+  <span style="color: var(--accent); font-weight: 700; font-size: 1.1rem; display: block; margin-bottom: 0.5rem;">멤버십 쿠폰</span>
+  <p style="margin: 0.5rem 0 1.5rem; font-size: 1.1rem; color: var(--ink);">새 시즌 쿠폰을 받으려면 아래 버튼을 눌러 계속 진행하세요.</p>
+  <a class="button-link" href="{{ url_for('catalog.promo_continue') }}?next={{ url_for('catalog.index') }}">쿠폰 페이지로 이동</a>
+</aside>
+{% endblock %}

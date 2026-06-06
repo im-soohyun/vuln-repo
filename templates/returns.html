@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='returns.js') }}"></script>{% endblock %}
+{% block title %}반품 접수 - 모던 스타일 샵{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1 style="font-size: 1.8rem; margin-bottom: 1.5rem;">반품 접수</h1>
+  <p class="muted" style="margin-bottom: 2.5rem; font-size: 1rem;">반품할 주문을 선택하면 결제 금액이 포인트로 적립됩니다.</p>
+  <div id="order-list-area">
+    <p class="muted">주문 내역을 불러오는 중...</p>
+  </div>
+  <form class="stack" id="return-form" style="display: none;">
+    <input type="hidden" name="order_id">
+    <button type="submit" style="margin-top: 1rem;">반품 접수하기</button>
+  </form>
+  <div id="return-result" class="status-card" style="display: none;"></div>
+</section>
+{% endblock %}

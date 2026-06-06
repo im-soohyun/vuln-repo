@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='checkout.js') }}"></script>{% endblock %}
+{% block title %}장바구니 - 모던 스타일 샵{% endblock %}
+{% block content %}
+<section class="panel narrow" style="max-width: 600px;">
+  <h1 style="font-size: 1.8rem; margin-bottom: 2rem;">장바구니</h1>
+  <div class="cart-lines" id="cart-lines">
+    {% for product in products %}
+    <label class="cart-line" style="cursor: pointer;">
+      <input type="checkbox" data-id="{{ product.id }}" data-price="{{ product.price }}" checked style="width: 1.4rem; height: 1.4rem; accent-color: var(--accent); cursor: pointer;">
+      <span style="font-weight: 600; font-size: 1.1rem; flex: 1;">{{ product.name }}</span>
+      <strong style="font-size: 1.2rem; color: var(--ink);">{{ "{:,}".format(product.price) }}원</strong>
+    </label>
+    {% endfor %}
+  </div>
+  <div class="summary" style="margin-top: 2rem; background: var(--bg); padding: 1.5rem 2rem; border-radius: 16px; display: flex; justify-content: space-between; align-items: center;">
+    <span style="font-weight: 700; color: var(--ink); font-size: 1.2rem;">결제 예정 금액</span>
+    <strong id="cart-total" style="font-size: 2rem; color: var(--accent);">0원</strong>
+  </div>
+
+  <div class="checkout-shipping">
+    <h2>배송지 정보</h2>
+    <label>수령인
+      <input name="recipient" value="{{ current_user['name'] if current_user else '' }}" placeholder="수령인을 입력해주세요.">
+    </label>
+    <label>연락처
+      <input name="phone" value="010-1234-5678" placeholder="연락처를 입력해주세요.">
+    </label>
+    <label>배송지
+      <input name="shipping_address" value="{{ current_user['address'] if current_user else '' }}" placeholder="배송지를 입력해주세요.">
+    </label>
+    <label>배송 요청사항
+      <input name="delivery_memo" value="문 앞에 놓아주세요." placeholder="배송 요청사항을 입력해주세요.">
+    </label>
+  </div>
+
+  <button id="checkout-button">구매하기</button>
+  <div id="checkout-result" class="status-card" style="display: none;"></div>
+</section>
+{% endblock %}
